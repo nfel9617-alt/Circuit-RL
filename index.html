@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملخص الشامل والكامل: ثنائي القطب RL | منصة نوفل</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --main-color: #4338ca; /* أزرق نيلي يميّز ملخص الـ RL عن الـ RC */
+            --secondary-color: #4f46e5;
+            --accent-color: #ef4444; /* أحمر للتنبيهات */
+            --bg-color: #eef2ff;
+            --table-border: #e0e7ff;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            border-top: 8px solid var(--main-color);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--main-color);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--main-color);
+            font-size: 2.4rem;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            border-right: 6px solid var(--accent-color);
+            margin: 40px 0 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .section-title h2 {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            color: var(--main-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .num-badge {
+            background: var(--accent-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .content-box {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+
+        .math-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-left: 4px solid var(--secondary-color);
+            margin: 15px 0;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.15rem;
+            direction: ltr;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--main-color);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .col-charge { background-color: #f0fdfa; }
+        .col-discharge { background-color: #fff1f2; }
+        
+        ul { padding-right: 20px; }
+        li { margin-bottom: 8px; }
+
+        .highlight {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        .q-and-a {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .q-and-a h4 { margin: 0 0 10px 0; color: #b45309; font-family: 'Cairo', sans-serif; }
+
+        .btn-print {
+            display: block;
+            width: 250px;
+            margin: 40px auto 0;
+            padding: 15px;
+            background: var(--main-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(67, 56, 202, 0.2);
+            transition: 0.3s;
+        }
+
+        .btn-print:hover { background: #3730a3; }
+
+        @media print {
+            .btn-print { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الدليل الشامل والكامل: ثنائي القطب RL</h1>
+        <p style="font-size: 1.1rem; color: #64748b;">منصة نوفل - إعداد وتلخيص مفصل وفق المنهجية الوزارية (بكالوريا 2026)</p>
+    </header>
+
+    <div class="section-title">
+        <div class="num-badge">1</div>
+        <h2>التعريفات والمفاهيم الأساسية للوشيعة</h2>
+    </div>
+    <div class="content-box">
+        <ul>
+            <li><span class="highlight">الوشيعة (b):</span> ثنائي قطب يتكون من سلك ناقل ملفوف ومطلي بمادة عازلة. تتميز بمقدارين أساسيين: الذاتية $L$ (وتقاس بالهنري $H$) والمقاومة الداخلية $r$ (وتقاس بالأوم $\Omega$).</li>
+            <li><span class="highlight">دور الوشيعة في الدارة:</span> تُمانع (تُؤخر) ظهور التيار الكهربائي عند الغلق، وتُمانع انقطاعه عند الفتح (حسب قانون لنز)، وذلك بسبب ظاهرة التحريض الذاتي (التيار المتحرض يعاكس السبب المولد له).</li>
+            <li><span class="highlight">الوشيعة الصرفة (المثالية):</span> هي وشيعة مقاومتها الداخلية مهملة ($r = 0$).</li>
+            <li><span class="highlight">التيار الأعظمي في النظام الدائم ($I_0$):</span> عندما يثبت التيار في الدارة، تصبح مشتقته معدومة ($\frac{di}{dt} = 0$). وتُعطى عبارته حسب قانون أوم العام: $I_0 = \frac{E}{R_T}$ حيث $R_T = R + r$.</li>
+        </ul>
+    </div>
+
+    <div class="section-title">
+        <div class="num-badge">2</div>
+        <h2>القوانين الأساسية وأجهزة القياس</h2>
+    </div>
+    <div class="content-box">
+        <table style="margin-bottom: 20px;">
+            <tr>
+                <th>قانون التوتر للمقاومة (الناقل الأومي)</th>
+                <th>قانون التوتر للوشيعة الحقيقية</th>
+                <th>قانون التوتر للوشيعة الصرفة ($r=0$)</th>
+            </tr>
+            <tr>
+                <td dir="ltr">$u_R(t) = R \cdot i(t)$</td>
+                <td dir="ltr">$u_b(t) = L\frac{di}{dt} + r \cdot i(t)$</td>
+                <td dir="ltr">$u_b(t) = L\frac{di}{dt}$</td>
+            </tr>
+        </table>
+
+        <h3>ربط راسم الاهتزاز المهبطي:</h3>
+        <p>لمشاهدة تطور شدة التيار $i(t)$، نقوم بمشاهدة التوتر بين طرفي المقاومة $u_R(t)$ (لأنهما متناسبان طردياً حسب قانون أوم). نضع <strong>المأخذ الأرضي بين الوشيعة والمقاومة</strong>، ونربط المدخل $Y_1$ في الطرف الآخر للمقاومة لمشاهدة $u_R$، والمدخل $Y_2$ في الطرف الآخر للوشيعة لمشاهدة $u_b$.<br>
+        <em>ملاحظة:</em> إذا كان سهم توتر الوشيعة يشير نحو المأخذ الأرضي، يجب الضغط على الزر <strong>INV</strong> في المدخل $Y_2$ لعكس البيان.</p>
+    </div>
+
+    <div class="section-title">
+        <div class="num-badge">3</div>
+        <h2>المعادلات التفاضلية الشاملة (ظهور وانقطاع التيار)</h2>
+    </div>
+    <div class="content-box">
+        <p>حسب قانون جمع التوترات: عند الغلق $u_R + u_b = E$، وعند الفتح $u_R + u_b = 0$. (نضع المقاومة المكافئة $R_T = R + r$).</p>
+        <table>
+            <tr>
+                <th>المقدار</th>
+                <th class="col-charge">حالة ظهور التيار (قاطعة مغلقة)</th>
+                <th class="col-discharge">حالة انقطاع التيار (قاطعة مفتوحة)</th>
+            </tr>
+            <tr>
+                <td><strong>التيار $i(t)$</strong></td>
+                <td class="col-charge" dir="ltr">
+                    $\frac{L}{R_T}\frac{di}{dt} + i = \frac{E}{R_T}$ <br>
+                    <strong>الحل:</strong> $i(t) = I_0(1 - e^{-t/\tau})$
+                </td>
+                <td class="col-discharge" dir="ltr">
+                    $\frac{L}{R_T}\frac{di}{dt} + i = 0$ <br>
+                    <strong>الحل:</strong> $i(t) = I_0 \cdot e^{-t/\tau}$
+                </td>
+            </tr>
+            <tr>
+                <td><strong>التوتر $u_R(t)$</strong></td>
+                <td class="col-charge" dir="ltr">
+                    $\frac{L}{R_T}\frac{du_R}{dt} + u_R = \frac{R \cdot E}{R_T}$ <br>
+                    <strong>الحل:</strong> $u_R(t) = R \cdot I_0(1 - e^{-t/\tau})$
+                </td>
+                <td class="col-discharge" dir="ltr">
+                    $\frac{L}{R_T}\frac{du_R}{dt} + u_R = 0$ <br>
+                    <strong>الحل:</strong> $u_R(t) = R \cdot I_0 \cdot e^{-t/\tau}$
+                </td>
+            </tr>
+            <tr>
+                <td><strong>التوتر $u_b(t)$</strong></td>
+                <td class="col-charge" dir="ltr">
+                    $u_b(t) = E - u_R(t)$ <br>
+                    <strong>الحل:</strong> $u_b(t) = r \cdot I_0 + (E - r \cdot I_0)e^{-t/\tau}$
+                </td>
+                <td class="col-discharge" dir="ltr">
+                    $u_b(t) = - u_R(t)$ <br>
+                    <strong>الحل:</strong> $u_b(t) = -R \cdot I_0 \cdot e^{-t/\tau}$
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section-title">
+        <div class="num-badge">4</div>
+        <h2>ثابت الزمن $\tau$ والتحليل البعدي</h2>
+    </div>
+    <div class="content-box">
+        <ul>
+            <li><strong>التعريف:</strong> $\tau = \frac{L}{R_T}$ هو الزمن المميز للدارة، يحدد سرعة استجابة الدارة (كلما كبر، زادت مدة تأخر ظهور أو انقطاع التيار).</li>
+            <li><strong>تحديده بيانياً:</strong> فاصلة نقطة تقاطع المماس عند المبدأ ($t=0$) مع المقارب الأفقي ($I_0$)، أو هو الزمن الموافق لبلوغ التيار نسبة 63% من قيمته العظمى عند الظهور، و 37% عند الانقطاع.</li>
+            <li><strong>التحليل البعدي (للحفظ):</strong>
+                <div class="math-box">
+                    من عبارة توتر الوشيعة: $[L] = \frac{[U][T]}{[I]}$ ، ومن قانون أوم: $[R] = \frac{[U]}{[I]}$ <br>
+                    $[\tau] = \frac{[L]}{[R]} = \frac{\frac{[U][T]}{[I]}}{\frac{[U]}{[I]}} = [T]$ <br>
+                    (متجانس مع الزمن، وحدته الثانية $s$).
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section-title">
+        <div class="num-badge">5</div>
+        <h2>الطاقة المغناطيسية المخزنة ($E_L$) والبراهين</h2>
+    </div>
+    <div class="content-box">
+        <p>الطاقة المخزنة تُعطى بالعلاقة: $E_L(t) = \frac{1}{2} L [i(t)]^2$. الطاقة الأعظمية في النظام الدائم: $E_{L\_max} = \frac{1}{2} L I_0^2$.</p>
+
+        <h3>1. إثبات زمن نصف الطاقة العظمى عند ظهور التيار ($E_L(t_{1/2}) = E_{L\_max} / 2$):</h3>
+        <div class="math-box" style="text-align: right; direction: rtl;">
+            لدينا: $E_L(t) = E_{L\_max} (1 - e^{-t/\tau})^2$ <br>
+            نعوض: $\frac{1}{2} E_{L\_max} = E_{L\_max} (1 - e^{-t_{1/2}/\tau})^2$ <br>
+            بالجذر: $\frac{1}{\sqrt{2}} = 1 - e^{-t_{1/2}/\tau} \implies e^{-t_{1/2}/\tau} = \frac{\sqrt{2} - 1}{\sqrt{2}}$ <br>
+            بقلب الكسر: $e^{t_{1/2}/\tau} = \frac{\sqrt{2}}{\sqrt{2} - 1}$ <br>
+            نضرب في المرافق $(\sqrt{2} + 1)$: $e^{t_{1/2}/\tau} = 2 + \sqrt{2}$ <br>
+            بإدخال $\ln$: <strong>$t_{1/2} = \tau \ln(2 + \sqrt{2})$</strong>
+        </div>
+
+        <h3>2. إثبات زمن نصف الطاقة عند انقطاع التيار:</h3>
+        <div class="math-box" style="text-align: right; direction: rtl;">
+            لدينا: $E_L(t) = E_{L\_max} (e^{-t/\tau})^2 = E_{L\_max} e^{-2t/\tau}$ <br>
+            نعوض: $\frac{1}{2} E_{L\_max} = E_{L\_max} e^{-2t_{1/2}/\tau} \implies \frac{1}{2} = e^{-2t_{1/2}/\tau}$ <br>
+            بإدخال $\ln$: $-\ln 2 = - \frac{2 t_{1/2}}{\tau}$ <br>
+            ومنه: <strong>$t_{1/2} = \frac{\tau}{2} \ln 2$</strong>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <div class="num-badge">6</div>
+        <h2>أسئلة نظرية متكررة (الخلاصة)</h2>
+    </div>
+    <div class="content-box">
+        <div class="q-and-a">
+            <h4>س: كيف تتصرف الوشيعة عند اللحظة t=0 وفي النظام الدائم؟</h4>
+            <p><strong>ج:</strong> عند $t=0$ تتصرف كـ <strong>قاطعة مفتوحة</strong> (تمنع مرور التيار فجأة فتكون $i(0)=0$). وفي النظام الدائم تتصرف كـ <strong>ناقل أومي</strong> مقاومته $r$ (أو كسلك ناقل إذا كانت وشيعة صرفة $r=0$).</p>
+        </div>
+
+        <div class="q-and-a">
+            <h4>س: لماذا يُربط صمام ثنائي (Diode) على التفرع مع الوشيعة عند قطع التيار؟</h4>
+            <p><strong>ج:</strong> لحماية عناصر الدارة (وخاصة القاطعة) من التلف الاحتراقي. الوشيعة تقاوم الانقطاع المفاجئ للتيار فتولد توتراً تحريضياً عالياً جداً قد يسبب شرارة كهربائية. الصمام يوفر مساراً آمناً لتفريغ الطاقة المغناطيسية المخزنة تدريجياً.</p>
+        </div>
+
+        <div class="q-and-a">
+            <h4>س: ما تأثير كل من المقاومة R والذاتية L على ثابت الزمن $\tau$؟</h4>
+            <p><strong>ج:</strong> <br>
+            - <strong>زيادة الذاتية $L$:</strong> تُزيد من قيمة $\tau$ (بطء في استجابة الدارة).<br>
+            - <strong>زيادة المقاومة الإجمالية $R_T$:</strong> تُنقص من قيمة $\tau$ (سرعة أكبر في الاستجابة ولكن بقيمة تيار أعظمي أقل).</p>
+        </div>
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ طباعة دليل الـ RL</button>
+</div>
+
+</body>
+</html>
